@@ -13,7 +13,7 @@ npm run build    # gera dist/ com HTML pré-renderizado, sitemap.xml, robots.txt
 ## Onde mexer
 
 - `src/content/site.ts`: todos os fatos (endereço, horários, títulos, turmas, FAQ, fotos). A página, o JSON-LD e o `llms.txt` saem daqui.
-- `FREE_TRIAL` em `site.ts`: mude para `true` só depois que o Mauricio confirmar que a aula experimental é gratuita.
+- `FREE_TRIAL` em `site.ts`: está `true` desde 07/12/2026 (primeira aula gratuita, confirmado pelo Leo). Volte para `false` se a oferta acabar.
 - `PHOTOS` em `site.ts`: coloque as fotos em `public/img/fotos/` (webp, ~1600px) e preencha os caminhos.
 - `src/seo/routes.ts`: title, description e dados estruturados (SportsActivityLocation, Person, FAQPage).
 - `VITE_LEAD_WEBHOOK` (opcional, variável na Vercel): URL que recebe cada lead do formulário em JSON (n8n, Make, planilha). Sem ela, o lead vai só pelo WhatsApp. A política de privacidade muda o texto sozinha quando ela existe.
