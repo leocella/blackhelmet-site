@@ -59,7 +59,7 @@ export const PhotoSlot = ({ id, className = "", ratio = "aspect-[4/5]" }: { id: 
     atleta: { big: "ADCC", label: "Buenos Aires · dez/2025" },
   };
   const f = fallback[id];
-  // Professor sem foto: o selo no centro de anéis concêntricos, com uma legenda curta embaixo.
+  // Professor sem foto: o capacete no centro de anéis concêntricos, com uma legenda curta embaixo.
   if (id === "professor") {
     return (
       <div className={`grain relative overflow-hidden bg-helmet-2 ${ratio} ${className}`} role="img" aria-label={p.alt}>
@@ -69,9 +69,7 @@ export const PhotoSlot = ({ id, className = "", ratio = "aspect-[4/5]" }: { id: 
           <circle cx="200" cy="220" r="152" fill="none" stroke="#f2f8f8" strokeOpacity=".08" strokeWidth="1" />
           <circle cx="200" cy="220" r="204" fill="none" stroke="#f1e306" strokeOpacity=".35" strokeWidth="1" strokeDasharray="2 7" />
         </svg>
-        <div className="absolute left-1/2 top-[44%] w-[62%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_18px_40px_rgba(0,0,0,0.55)]">
-          <Selo size={384} alt="" className="h-auto w-full" />
-        </div>
+        <img src="/img/capacete.webp" alt="" width={638} height={766} loading="lazy" decoding="async" className="absolute left-1/2 top-[44%] w-[50%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_18px_40px_rgba(0,0,0,0.6)]" />
         <div className="absolute inset-x-0 bottom-[13%] flex items-center justify-center gap-4 px-6">
           <span className="h-px w-8 bg-steel/40" aria-hidden="true" />
           <span className="text-center text-[11px] font-medium uppercase tracking-[0.3em] text-steel sm:text-[12px]">
