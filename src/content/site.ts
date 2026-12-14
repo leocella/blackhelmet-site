@@ -4,8 +4,8 @@
 export const SITE_URL = "https://blackhelmet.com.br";
 export const SITE_NAME = "Black Helmet Team";
 
-/** Mude para true só depois que o Mauricio confirmar que a aula experimental é gratuita. */
-export const FREE_TRIAL = false;
+/** Primeira aula gratuita: confirmado pelo Leo em 07/12/2026. */
+export const FREE_TRIAL = true;
 export const TRIAL_LABEL = FREE_TRIAL ? "aula experimental gratuita" : "aula experimental";
 
 export const WHATSAPP_NUMBER = "5547999786853";
@@ -162,7 +162,7 @@ export const FAQ = [
   },
   {
     q: "Como funciona a aula experimental?",
-    a: "Você agenda pelo site ou pelo WhatsApp, chega alguns minutos antes, conversa rapidamente com a equipe sobre saúde, condicionamento e objetivo e faz a aula com a turma. Venha de roupa de treino confortável.",
+    a: "A primeira aula é gratuita. Você agenda pelo site ou pelo WhatsApp, chega 10 minutos antes, conversa rapidamente com a equipe sobre saúde, condicionamento e objetivo e faz a aula com a turma. Venha de roupa de treino confortável.",
   },
   {
     q: "Preciso ter kimono na primeira aula?",
