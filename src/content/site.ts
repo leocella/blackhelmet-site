@@ -102,8 +102,8 @@ export const AUDIENCES: Audience[] = [
     tab: "Kids",
     title: "Disciplina e confiança, com a energia no lugar certo.",
     lead:
-      `Aulas lúdicas e seguras a partir de 5 anos, separadas por faixa etária, com ${KIDS_TEAM}. Você acompanha tudo da sala de espera, com transmissão ao vivo do tatame.`,
-    points: ["A partir de 5 anos, turmas por idade", "Prof. Maria Helena, Prof. Mauricio e Instrutor Andrews", "Sala de espera com transmissão ao vivo"],
+      `Aulas lúdicas e seguras em duas turmas por idade, de 5 a 9 anos e de 10 a 14 anos, com ${KIDS_TEAM}. Você acompanha tudo da sala de espera, com transmissão ao vivo do tatame.`,
+    points: ["Turmas de 5 a 9 e de 10 a 14 anos", "Prof. Maria Helena, Prof. Mauricio e Instrutor Andrews", "Sala de espera com transmissão ao vivo"],
     cta: "Agendar aula para meu filho",
     formValue: "Criança",
   },
@@ -140,7 +140,7 @@ export const OBJECTIONS = [
   { q: "Nunca treinei luta.", a: "Todo mundo começou do zero. A primeira aula é feita para quem nunca pisou num tatame." },
   { q: "Estou fora de forma.", a: "O condicionamento vem do treino. Você respeita o seu ritmo e o professor ajusta a intensidade." },
   { q: "Tenho medo de me machucar.", a: "Turmas com número limitado de alunos, tatame padrão olímpico e técnica antes de força." },
-  { q: "Não tenho kimono.", a: "Na aula experimental, venha de roupa de treino confortável. O kimono fica para depois." },
+  { q: "Não tenho kimono.", a: "Na aula experimental, venha de calça de lycra ou moletom e traga uma garrafa de água. O kimono fica para depois." },
 ];
 
 export const STRUCTURE = [
@@ -162,15 +162,15 @@ export const FAQ = [
   },
   {
     q: "Como funciona a aula experimental?",
-    a: "A primeira aula é gratuita. Você agenda pelo site ou pelo WhatsApp, chega 10 minutos antes, conversa rapidamente com a equipe sobre saúde, condicionamento e objetivo e faz a aula com a turma. Venha de roupa de treino confortável.",
+    a: "A primeira aula é gratuita. Você agenda pelo site ou pelo WhatsApp, chega 10 minutos antes, conversa rapidamente com a equipe sobre saúde, condicionamento e objetivo e faz a aula com a turma. Venha de calça de lycra ou moletom e traga uma garrafa de água.",
   },
   {
     q: "Preciso ter kimono na primeira aula?",
-    a: "Não. Na aula experimental, venha com roupa de treino confortável. Se decidir continuar, a equipe orienta sobre o kimono.",
+    a: "Não. Na aula experimental, venha de calça de lycra ou moletom e traga uma garrafa de água. Se decidir continuar, a equipe orienta sobre o kimono.",
   },
   {
     q: "Qual a idade mínima para o Jiu-Jitsu kids?",
-    a: `A partir de 5 anos. As turmas são separadas por faixa etária, com ${KIDS_TEAM}, e os pais acompanham pela sala de espera com transmissão ao vivo.`,
+    a: `A partir de 5 anos. São duas turmas por idade, de 5 a 9 anos e de 10 a 14 anos, com ${KIDS_TEAM}, e os pais acompanham pela sala de espera com transmissão ao vivo.`,
   },
   {
     q: "Mulheres podem treinar Jiu-Jitsu sem experiência?",
