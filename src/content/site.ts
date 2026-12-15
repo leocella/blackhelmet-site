@@ -200,7 +200,7 @@ export const FAQ = [
  */
 export const PHOTOS: Record<"hero" | "professor" | "kids" | "turma" | "atleta", { src: string | null; alt: string; width?: number; height?: number }> = {
   hero: { src: null, alt: "Aula de Jiu-Jitsu na Black Helmet Team, em Blumenau" },
-  professor: { src: null, alt: "Mauricio Melo, faixa preta 6º grau, ensinando no tatame da Black Helmet" },
+  professor: { src: "/img/fotos/professor.webp", width: 850, height: 1280, alt: "Mauricio Melo, faixa preta 6º grau, de kimono e braços cruzados" },
   kids: { src: "/img/fotos/kids.webp", width: 1080, height: 1080, alt: "Turma kids de Jiu-Jitsu de kimono no tatame da Black Helmet" },
   turma: { src: null, alt: "Alunos treinando Jiu-Jitsu no tatame da Black Helmet" },
   atleta: { src: "/img/fotos/atleta.webp", width: 1170, height: 793, alt: "Mauricio Melo à beira do tatame no ADCC Américas, em Buenos Aires" },
