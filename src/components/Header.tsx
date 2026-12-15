@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Selo, WhatsIcon } from "./ui";
+import { WhatsIcon } from "./ui";
 import { WA_DEFAULT } from "@/content/site";
 import { track } from "@/lib/track";
 
@@ -47,7 +47,7 @@ export const Header = ({ onHome = true, current: fixedCurrent }: { onHome?: bool
     >
       <div className="wrap flex h-[64px] items-center justify-between gap-4 sm:h-[72px]">
         <a href={onHome ? "#topo" : "/"} className="flex shrink-0 items-center gap-3" aria-label="Black Helmet Team, voltar ao início">
-          <Selo size={48} eager alt="" />
+          <img src="/img/capacete-48.webp" srcSet="/img/capacete-48.webp 1x, /img/capacete-96.webp 2x" width={40} height={48} alt="" decoding="async" className="h-11 w-auto sm:h-12" />
           <span className="hidden whitespace-nowrap font-body text-[13px] font-bold uppercase tracking-[0.14em] sm:block lg:hidden xl:block">Black Helmet</span>
         </a>
         <nav aria-label="Menu principal" className="hidden lg:block">
