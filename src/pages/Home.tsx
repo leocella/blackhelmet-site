@@ -168,6 +168,19 @@ export const Home = () => {
           </div>
         </section>
 
+        {/* O TATAME ESTÁ PRONTO (o texto está gravado na imagem) */}
+        <section className="bg-helmet py-14 min-[769px]:py-24">
+          <picture>
+            <source media="(max-width: 768px)" srcSet="/img/black-helmet-tatame-vertical.webp" />
+            <img
+              src="/img/black-helmet-tatame-banner.webp"
+              alt="Mauricio Melo dobrando um kimono no tatame da Black Helmet. O tatame está pronto. Só falta você."
+              width={2560} height={1350} loading="lazy" decoding="async"
+              style={{ width: "100%", height: "auto", display: "block" }}
+            />
+          </picture>
+        </section>
+
         {/* ESTRUTURA */}
         <section id="estrutura" className="bg-bone py-20 text-helmet sm:py-28">
           <div className="wrap">
@@ -228,6 +241,24 @@ export const Home = () => {
               </a>
             </div>
             <div className="reveal"><Faq /></div>
+          </div>
+        </section>
+
+        {/* TODA FAIXA PRETA JÁ FOI BRANCA (o texto está gravado na imagem) */}
+        <section className="bg-helmet pb-14 min-[769px]:pb-20">
+          <picture>
+            <source media="(max-width: 768px)" srcSet="/img/black-helmet-faixa-vertical.webp" />
+            <img
+              src="/img/black-helmet-faixa-banner.webp"
+              alt="Mãos colocando grau em uma faixa preta de jiu-jitsu. Toda faixa preta já foi branca."
+              width={2880} height={1350} loading="lazy" decoding="async"
+              style={{ width: "100%", height: "auto", display: "block" }}
+            />
+          </picture>
+          <div className="wrap mt-8 flex justify-center min-[769px]:mt-12">
+            <a href="#agendar" onClick={() => track("cta_click", { location: "faixa" })} className="btn-primary text-center">
+              Agendar minha {TRIAL_LABEL} <Arrow />
+            </a>
           </div>
         </section>
 
