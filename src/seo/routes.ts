@@ -31,7 +31,7 @@ const academy: JsonLd = {
   name: SITE_NAME,
   alternateName: ["Black Helmet", "Black Helmet Jiu-Jitsu", LEGAL_NAME],
   description:
-    "Academia de Jiu-Jitsu no bairro Garcia, em Blumenau (SC), desde 1998. Turmas de adulto do iniciante ao avançado (inclusive para quem começa depois dos 40), mulheres, kids a partir de 5 anos, No-Gi, Wrestling para Jiu-Jitsu e aula particular, com o Mauricio Melo, faixa preta 6º grau de Carlos Gracie Jr.",
+    "Academia de Jiu-Jitsu no bairro Garcia, em Blumenau (SC), desde 1998. Turmas de adulto do iniciante ao avançado, mulheres, kids a partir de 5 anos, No-Gi, Wrestling para Jiu-Jitsu e aula particular, com o Mauricio Melo, faixa preta 6º grau de Carlos Gracie Jr.",
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/img/selo-384.png`,
   image: OG_IMAGE,
@@ -69,7 +69,6 @@ const academy: JsonLd = {
     "Jiu-Jitsu adulto (iniciante ao avançado)",
     "Jiu-Jitsu para mulheres",
     "Jiu-Jitsu kids (a partir de 5 anos)",
-    "Jiu-Jitsu para quem começa depois dos 40",
     "No-Gi",
     "Wrestling para Jiu-Jitsu",
     "Aula particular",

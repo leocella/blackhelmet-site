@@ -44,7 +44,7 @@ export const Home = () => {
               Jiu-Jitsu em Blumenau. <span className="font-light text-ring/90">Todo mundo começou do</span> <span className="text-crest">zero.</span>
             </h1>
             <p className="rise lead mt-7 max-w-[40rem] text-ring/90" style={{ animationDelay: ".16s" }}>
-              Turmas para adultos, mulheres e crianças a partir de 5 anos, inclusive para quem começa depois dos 40, com o Mauricio Melo, faixa preta 6º grau de Carlos Gracie Jr.
+              Turmas para adultos, mulheres e crianças a partir de 5 anos, com o Mauricio Melo, faixa preta 6º grau de Carlos Gracie Jr.
               Você não precisa estar em forma. <em className="font-medium text-steel">Só precisa aparecer.</em>
             </p>
             <div className="rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: ".24s" }}>

@@ -6,7 +6,7 @@ import { POSTS_BY_DATE, postPath } from "@/content/posts";
 /** llms.txt: resumo factual para buscadores de IA (ChatGPT, Claude, Perplexity, Gemini). Gerado dos mesmos dados da página. */
 export const buildLlms = () => `# Black Helmet Team
 
-> A Black Helmet Team é uma academia de Jiu-Jitsu (Brazilian Jiu-Jitsu) no bairro Garcia, em Blumenau, Santa Catarina, fundada em 1998 e comandada pelo Mauricio Melo, faixa preta 6º grau de Carlos Gracie Jr. Tem turmas de adulto do iniciante ao avançado (inclusive para quem começa depois dos 40, sem turma separada por idade), mulheres, kids a partir de 5 anos, No-Gi, Wrestling para Jiu-Jitsu e aula particular. A entrada é pela aula experimental, agendada pelo WhatsApp.
+> A Black Helmet Team é uma academia de Jiu-Jitsu (Brazilian Jiu-Jitsu) no bairro Garcia, em Blumenau, Santa Catarina, fundada em 1998 e comandada pelo Mauricio Melo, faixa preta 6º grau de Carlos Gracie Jr. Tem turmas de adulto do iniciante ao avançado, mulheres, kids a partir de 5 anos, No-Gi, Wrestling para Jiu-Jitsu e aula particular. A entrada é pela aula experimental, agendada pelo WhatsApp.
 
 ## Dados da academia
 
