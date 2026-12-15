@@ -127,7 +127,7 @@ export const POSTS: Post[] = [
       { type: "p", text: "Essa conquista representa anos de entrega silenciosa, disciplina, superação constante e dedicação aos alunos, à equipe e à arte suave. A faixa preta não é só um grau. É um juramento renovado de responsabilidade, liderança e retidão." },
       { type: "p", text: "Diante da equipe, do tatame e da nossa história, reconhecemos oficialmente a sua trajetória, o seu caráter firme e a inspiração que você transmite a todos que têm a honra de aprender com você." },
       { type: "p", text: "Parabéns, Professora Maria Helena, pela faixa preta. Que este novo ciclo seja guiado pela sabedoria, pela técnica e pela força do espírito marcial." },
-      { type: "p", text: "Hoje a Professora Maria Helena está nas **turmas kids da Black Helmet**, para crianças a partir de 5 anos, separadas por faixa etária, ao lado do Professor Mauricio Melo e do Instrutor Andrews." },
+      { type: "p", text: "Hoje a Professora Maria Helena está nas **turmas kids da Black Helmet**, para crianças em duas turmas por idade, de 5 a 9 anos e de 10 a 14 anos, ao lado do Professor Mauricio Melo e do Instrutor Andrews." },
     ],
   },
   {
@@ -325,7 +325,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "Defesa pessoal e confiança contra o bullying" },
       { type: "p", text: "O Jiu-Jitsu ensina técnicas de defesa pessoal que ajudam a criança a se proteger. Mais do que isso, a postura de segurança e confiança que ela ganha no tatame ajuda a evitar situações de bullying." },
       { type: "h2", text: "A turma kids da Black Helmet" },
-      { type: "p", text: "Na Black Helmet, as aulas kids são **lúdicas e seguras, a partir de 5 anos, com turmas separadas por faixa etária**. Quem conduz são a **Professora Maria Helena, faixa preta**, o **Professor Mauricio Melo** e o **Instrutor Andrews**. Os pais acompanham tudo da sala de espera, com transmissão ao vivo do tatame." },
+      { type: "p", text: "Na Black Helmet, as aulas kids são **lúdicas e seguras, em duas turmas por idade: de 5 a 9 anos e de 10 a 14 anos**. Quem conduz são a **Professora Maria Helena, faixa preta**, o **Professor Mauricio Melo** e o **Instrutor Andrews**. Os pais acompanham tudo da sala de espera, com transmissão ao vivo do tatame." },
       { type: "p", text: "Colocar uma criança no Jiu-Jitsu é dar a ela a chance de crescer com propósito, força e valores sólidos." },
     ],
   },
