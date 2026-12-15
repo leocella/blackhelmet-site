@@ -108,16 +108,6 @@ export const AUDIENCES: Audience[] = [
     formValue: "Criança",
   },
   {
-    id: "40mais",
-    tab: "40+",
-    title: "Depois dos 40 não é tarde. É o melhor momento.",
-    lead:
-      "Você treina nas turmas regulares, e o professor ajusta a intensidade ao seu corpo, com foco em mobilidade, força e equilíbrio. Cada um no seu ritmo, sem precisar provar nada para ninguém.",
-    points: ["Intensidade ajustada ao seu corpo", "Mobilidade, força e equilíbrio", "Treina junto com a turma, no seu ritmo"],
-    cta: "Agendar minha aula",
-    formValue: "40+",
-  },
-  {
     id: "particular",
     tab: "Particular",
     title: "Evolução no seu horário, com plano só seu.",
@@ -154,7 +144,7 @@ export const STRUCTURE = [
 export const FAQ = [
   {
     q: "Onde treinar Jiu-Jitsu em Blumenau?",
-    a: `A Black Helmet Team fica no bairro Garcia, em Blumenau (SC), na ${ADDRESS.street}. A academia é comandada pelo Mauricio Melo, faixa preta 6º grau de Carlos Gracie Jr., e tem turmas de adulto do iniciante ao avançado (inclusive para quem começa depois dos 40), kids a partir de 5 anos e aula particular.`,
+    a: `A Black Helmet Team fica no bairro Garcia, em Blumenau (SC), na ${ADDRESS.street}. A academia é comandada pelo Mauricio Melo, faixa preta 6º grau de Carlos Gracie Jr., e tem turmas de adulto do iniciante ao avançado, kids a partir de 5 anos e aula particular.`,
   },
   {
     q: "Preciso estar em forma para começar no Jiu-Jitsu?",
