@@ -196,43 +196,6 @@ export const FAQ = [
 ];
 
 /**
- * Galeria da home (ensaio no tatame, dez/2026). Arquivos em public/img/galeria/: <slug>-640.webp na grade e <slug>.webp
- * (1280px) na tela cheia. A ordem importa: as 8 primeiras aparecem antes de "Ver mais fotos" e fecham linhas
- * inteiras na grade (horizontal ocupa 2 colunas, vertical 1); em cada filtro, as verticais soltas vão para o fim, senão a grade
- * abre buraco no meio. Uma foto de cada cena, sem repetidas. Quem é quem nas fotos (confirmado pelo Leo em 18/12/2026):
- * Mauricio Melo, Professora Maria Helena, Germano (faixa preta, de barba) e Instrutor Andrews (faixa marrom).
- */
-export type GalleryCategory = "tatame" | "equipe" | "retratos";
-export const GALLERY_CATEGORIES: { id: GalleryCategory; label: string }[] = [
-  { id: "tatame", label: "No tatame" },
-  { id: "equipe", label: "Equipe" },
-  { id: "retratos", label: "Retratos" },
-];
-const H = { width: 1280, height: 850 };
-const V = { width: 850, height: 1280 };
-export const GALLERY: { slug: string; cat: GalleryCategory; width: number; height: number; alt: string }[] = [
-  { slug: "equipe-de-kimono", cat: "equipe", ...H, alt: "Germano, a Professora Maria Helena, Mauricio Melo e o Instrutor Andrews, de kimono, em frente ao letreiro da Black Helmet" },
-  { slug: "treino-passagem-de-guarda", cat: "tatame", ...V, alt: "Mauricio Melo passando a guarda da Professora Maria Helena durante um treino" },
-  { slug: "mauricio-melo-de-kimono", cat: "retratos", ...V, alt: "Mauricio Melo sorrindo, de kimono e faixa preta, em frente ao letreiro da Black Helmet" },
-  { slug: "treino-defesa-de-chute", cat: "tatame", ...V, alt: "Treino de defesa pessoal: a Professora Maria Helena chuta e o Mauricio Melo defende" },
-  { slug: "mauricio-melo-retrato", cat: "retratos", ...H, alt: "Retrato do Mauricio Melo de rash guard no tatame da Black Helmet" },
-  { slug: "maria-helena-no-tatame", cat: "retratos", ...V, alt: "Professora Maria Helena sentada no tatame, de rash guard da Black Helmet, sorrindo" },
-  { slug: "treino-alongamento", cat: "tatame", ...H, alt: "Alongamento em dupla no tatame, com o Instrutor Andrews e a Professora Maria Helena acompanhando de perto" },
-  { slug: "equipe-maos-juntas", cat: "equipe", ...H, alt: "Mauricio Melo, a Professora Maria Helena, o Germano e o Instrutor Andrews, de kimono, com as mãos juntas no centro do tatame" },
-  { slug: "mauricio-melo-faixa-preta", cat: "retratos", ...V, alt: "Mauricio Melo de kimono, olhando para o lado, com a ponta da faixa preta na mão" },
-  { slug: "maria-helena-e-mauricio-melo", cat: "equipe", ...H, alt: "Professora Maria Helena e Mauricio Melo, de kimono e faixa preta, sorrindo" },
-  { slug: "mauricio-melo-sem-kimono", cat: "retratos", ...V, alt: "Mauricio Melo de rash guard e bermuda em frente ao letreiro da Black Helmet" },
-  { slug: "treino-demonstracao", cat: "tatame", ...H, alt: "A Professora Maria Helena e o Instrutor Andrews acompanham a demonstração de uma técnica com o Germano" },
-  { slug: "maria-helena-guarda-alta", cat: "retratos", ...H, alt: "Professora Maria Helena em posição de luta, sorrindo, em frente ao letreiro da Black Helmet" },
-  { slug: "germano-e-mauricio-melo", cat: "equipe", ...H, alt: "Germano e Mauricio Melo, de rash guard, em frente ao letreiro da Black Helmet" },
-  { slug: "germano-e-mauricio-melo-no-tatame", cat: "equipe", ...V, alt: "Germano e Mauricio Melo, de rash guard, em pé no tatame" },
-  { slug: "germano-faixa-preta", cat: "retratos", ...V, alt: "Germano, faixa preta, de kimono no tatame da Black Helmet" },
-  { slug: "treino-pegada-na-gola", cat: "tatame", ...H, alt: "Pegada na gola da Professora Maria Helena durante o treino, no tatame" },
-  { slug: "maria-helena-rash-guard", cat: "retratos", ...H, alt: "Professora Maria Helena de rash guard da Black Helmet, em frente ao letreiro da academia" },
-  { slug: "andrews-faixa-marrom", cat: "retratos", ...V, alt: "Instrutor Andrews, faixa marrom, de kimono no tatame da Black Helmet" },
-];
-
-/**
  * Fotos da página. Enquanto estiverem null, a página mostra uma composição com o selo no lugar.
  * Para trocar: coloque o arquivo em public/img/fotos/ (webp, ~1600px no lado maior) e preencha o caminho.
  */
