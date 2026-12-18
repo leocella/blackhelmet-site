@@ -5,6 +5,7 @@ import { AudienceTabs } from "@/components/AudienceTabs";
 import { LeadForm } from "@/components/LeadForm";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
+import { Gallery } from "@/components/Gallery";
 import { PostCard } from "@/components/PostCard";
 import { POSTS_BY_DATE } from "@/content/posts";
 import { Arrow, Check, PhotoSlot, RingStat, SealLabel, TitleTicker, WhatsIcon } from "@/components/ui";
@@ -206,6 +207,22 @@ export const Home = () => {
           </div>
         </section>
 
+        {/* GALERIA */}
+        <section id="galeria" aria-labelledby="galeria-titulo" className="grain relative bg-helmet py-20 sm:py-28">
+          <div className="wrap relative">
+            <div className="reveal max-w-3xl">
+              <SealLabel left className="text-steel">Galeria</SealLabel>
+              <h2 id="galeria-titulo" className="h-section mt-5">
+                Por dentro da <span className="text-crest">Black Helmet.</span>
+              </h2>
+              <p className="lead mt-5 text-steel">
+                O tatame, a equipe e o treino como ele é. Toque em uma foto para ver em tela cheia.
+              </p>
+            </div>
+            <div className="reveal mt-10"><Gallery /></div>
+          </div>
+        </section>
+
         {/* ATLETA */}
         <section className="relative overflow-hidden bg-helmet">
           <div className="grid lg:grid-cols-2">
@@ -250,7 +267,7 @@ export const Home = () => {
             <source media="(max-width: 768px)" srcSet="/img/black-helmet-faixa-vertical.webp" />
             <img
               src="/img/black-helmet-faixa-banner.webp"
-              alt="Mãos colocando grau em uma faixa preta de jiu-jitsu. Toda faixa preta já foi branca."
+              alt="Mãos segurando a ponta de uma faixa preta com os graus, com a turma se alongando no tatame ao fundo. Toda faixa preta já foi branca."
               width={2880} height={1350} loading="lazy" decoding="async"
               style={{ width: "100%", height: "auto", display: "block" }}
             />
