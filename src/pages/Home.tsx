@@ -5,7 +5,6 @@ import { AudienceTabs } from "@/components/AudienceTabs";
 import { LeadForm } from "@/components/LeadForm";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
-import { Gallery } from "@/components/Gallery";
 import { Sponsors } from "@/components/Sponsors";
 import { PostCard } from "@/components/PostCard";
 import { POSTS_BY_DATE } from "@/content/posts";
@@ -205,22 +204,6 @@ export const Home = () => {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* GALERIA */}
-        <section id="galeria" aria-labelledby="galeria-titulo" className="grain relative bg-helmet py-20 sm:py-28">
-          <div className="wrap relative">
-            <div className="reveal max-w-3xl">
-              <SealLabel left className="text-steel">Galeria</SealLabel>
-              <h2 id="galeria-titulo" className="h-section mt-5">
-                Por dentro da <span className="text-crest">Black Helmet.</span>
-              </h2>
-              <p className="lead mt-5 text-steel">
-                O tatame, a equipe e o treino como ele é. Toque em uma foto para ver em tela cheia.
-              </p>
-            </div>
-            <div className="reveal mt-10"><Gallery /></div>
           </div>
         </section>
 

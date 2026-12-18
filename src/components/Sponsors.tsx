@@ -3,7 +3,7 @@ import { track } from "@/lib/track";
 import { SealLabel } from "./ui";
 
 /**
- * Faixa de patrocinadores, logo depois da galeria (as marcas aparecem nas camisas das fotos).
+ * Faixa de patrocinadores, entre Estrutura e Legado.
  * Com poucas marcas, uma faixa fixa dá mais peso a cada uma do que uma esteira repetindo os mesmos logos.
  * Logos em cores oficiais; em telas com mouse ficam em cinza até a pessoa passar o mouse (ver .sponsor no index.css).
  */
