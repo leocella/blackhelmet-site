@@ -1,5 +1,5 @@
 import {
-  ADDRESS, CNPJ, FAQ, YEARS_BLACK_BELT, YEARS_JIU_JITSU, HOURS, INSTAGRAM_URL, LEGAL_NAME, MAPS_URL, SITE_NAME, SITE_URL, TITLES, WHATSAPP_NUMBER, YOUTUBE_URL,
+  ADDRESS, CNPJ, FAQ, YEARS_BLACK_BELT, YEARS_JIU_JITSU, HOURS, INSTAGRAM_URL, LEGAL_NAME, MAPS_URL, SITE_NAME, SITE_URL, SPONSORS, TITLES, WHATSAPP_NUMBER, YOUTUBE_URL,
 } from "@/content/site";
 import { POSTS, POSTS_BY_DATE, postPath, type Post } from "@/content/posts";
 
@@ -80,6 +80,7 @@ const academy: JsonLd = {
     { "@type": "Person", name: "Maria Helena", jobTitle: "Professora de Jiu-Jitsu kids, faixa preta" },
     { "@type": "Person", name: "Andrews", jobTitle: "Instrutor de Jiu-Jitsu kids" },
   ],
+  sponsor: SPONSORS.map((sp) => ({ "@type": "Organization", name: sp.name, url: sp.site })),
   sameAs: [INSTAGRAM_URL, YOUTUBE_URL],
 };
 

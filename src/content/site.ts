@@ -23,6 +23,17 @@ export const CREDITS = [
   { role: "Site", name: "Claryon", url: `https://www.claryonautomation.com.br/?${creditUtm}` },
 ];
 
+/**
+ * Patrocinadores da equipe (pedido do Leo em 18/12/2026). Logos oficiais para fundo escuro, em public/img/patrocinadores/.
+ * width/height são o viewBox do SVG, para a proporção sair certa; size é a largura máxima do logo na tela, ajustada para as duas
+ * marcas terem o mesmo peso visual. O site vai sem UTM para o JSON-LD; o link da página leva a UTM do patrocínio.
+ */
+const sponsorUtm = "utm_source=blackhelmet.com.br&utm_medium=referral&utm_campaign=patrocinio";
+export const SPONSORS = [
+  { name: "Claryon Automation", site: "https://www.claryonautomation.com.br/", logo: "/img/patrocinadores/claryon-automation.svg", width: 3289, height: 315, size: "max-w-[260px] sm:max-w-[290px]" },
+  { name: "OSS Growth", site: "https://www.ossgrowth.com.br/", logo: "/img/patrocinadores/oss-growth.svg", width: 5762, height: 1000, size: "max-w-[190px] sm:max-w-[220px]" },
+].map((s) => ({ ...s, url: `${s.site}?${sponsorUtm}` }));
+
 export const ADDRESS = {
   street: "R. Expedicionário Aleixo Herculano Maba, 50",
   district: "Garcia",
