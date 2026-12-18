@@ -10,9 +10,9 @@ import { SealLabel } from "./ui";
 export const Sponsors = () => (
   <section aria-labelledby="patrocinadores-titulo" className="grain relative overflow-hidden border-y border-graphite bg-helmet-2 py-16 sm:py-24">
     <div className="wrap relative grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-      {/* A foto é bem vertical: o recorte 3:5 mantém o rosto e as marcas da camisa, cortando só o fundo de baixo. */}
+      {/* Foto inteira, sem recorte: as três marcas da camisa ficam visíveis e a etiqueta cai na faixa escura abaixo da OSS Growth. */}
       <figure className="reveal relative mx-auto w-full max-w-[400px] lg:mx-0">
-        <div className="relative aspect-[3/5] overflow-hidden bg-helmet">
+        <div className="relative aspect-[874/1600] overflow-hidden bg-helmet">
           <img
             src={SPONSORS_PHOTO.src}
             alt={SPONSORS_PHOTO.alt}
@@ -20,7 +20,7 @@ export const Sponsors = () => (
             height={SPONSORS_PHOTO.height}
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_14%]"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         </div>
         <figcaption className="absolute -bottom-5 left-6 bg-crest px-5 py-3 font-display text-[18px] font-semibold uppercase tracking-[0.06em] text-helmet">
