@@ -6,6 +6,7 @@ import { LeadForm } from "@/components/LeadForm";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
+import { Sponsors } from "@/components/Sponsors";
 import { PostCard } from "@/components/PostCard";
 import { POSTS_BY_DATE } from "@/content/posts";
 import { Arrow, Check, PhotoSlot, RingStat, SealLabel, TitleTicker, WhatsIcon } from "@/components/ui";
@@ -222,6 +223,9 @@ export const Home = () => {
             <div className="reveal mt-10"><Gallery /></div>
           </div>
         </section>
+
+        {/* PATROCINADORES */}
+        <Sponsors />
 
         {/* ATLETA */}
         <section className="relative overflow-hidden bg-helmet">
