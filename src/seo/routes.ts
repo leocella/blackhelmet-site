@@ -79,6 +79,8 @@ const academy: JsonLd = {
     { "@id": PERSON_ID },
     { "@type": "Person", name: "Maria Helena", jobTitle: "Professora de Jiu-Jitsu kids, faixa preta" },
     { "@type": "Person", name: "Andrews", jobTitle: "Instrutor de Jiu-Jitsu kids" },
+    // Professor Germano: confirmado pelo Leo em 18/12/2026 (dá aula de grappling com o Mauricio).
+    { "@type": "Person", name: "Germano", jobTitle: "Professor de Jiu-Jitsu e grappling, faixa preta" },
   ],
   sponsor: SPONSORS.map((sp) => ({ "@type": "Organization", name: sp.name, url: sp.site })),
   sameAs: [INSTAGRAM_URL, YOUTUBE_URL],

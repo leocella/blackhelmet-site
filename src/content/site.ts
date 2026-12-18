@@ -33,6 +33,13 @@ export const SPONSORS = [
   { name: "Claryon Automation", site: "https://www.claryonautomation.com.br/", logo: "/img/patrocinadores/claryon-automation.svg", width: 3289, height: 315, size: "max-w-[260px] sm:max-w-[290px]" },
   { name: "OSS Growth", site: "https://www.ossgrowth.com.br/", logo: "/img/patrocinadores/oss-growth.svg", width: 5762, height: 1000, size: "max-w-[190px] sm:max-w-[220px]" },
 ].map((s) => ({ ...s, url: `${s.site}?${sponsorUtm}` }));
+/** Foto da seção de patrocinadores: o Mauricio com as marcas na camisa (enviada pelo Leo em 18/12/2026). */
+export const SPONSORS_PHOTO = {
+  src: "/img/patrocinadores/mauricio-melo-patrocinadores.webp",
+  width: 874,
+  height: 1600,
+  alt: "Mauricio Melo de rash guard preta com as marcas Claryon Automation, Vouk e OSS Growth na camisa",
+};
 
 export const ADDRESS = {
   street: "R. Expedicionário Aleixo Herculano Maba, 50",

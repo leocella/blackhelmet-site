@@ -91,6 +91,21 @@ export const Home = () => {
           </div>
         </section>
 
+        {/* EQUIPE: TODO TREINO TEM DOIS LADOS (o texto está gravado na imagem) */}
+        <section aria-label="Equipe Black Helmet" className="bg-helmet py-14 min-[769px]:py-24">
+          <picture>
+            <source media="(max-width: 768px)" srcSet="/img/black-helmet-equipe-vertical.webp" type="image/webp" />
+            <source srcSet="/img/black-helmet-equipe-banner.webp" type="image/webp" />
+            <source media="(max-width: 768px)" srcSet="/img/black-helmet-equipe-vertical.jpg" />
+            <img
+              src="/img/black-helmet-equipe-banner.jpg"
+              alt="Equipe da Black Helmet com as mãos unidas no tatame. Todo treino tem dois lados. Junto, você evolui."
+              width={2880} height={1350} loading="lazy" decoding="async"
+              style={{ width: "100%", height: "auto", display: "block" }}
+            />
+          </picture>
+        </section>
+
         {/* OBJEÇÕES */}
         <section className="grain relative bg-helmet py-20 sm:py-28">
           <div className="wrap relative">
@@ -134,6 +149,21 @@ export const Home = () => {
               </a>
             </div>
           </div>
+        </section>
+
+        {/* GRAPPLING: O KIMONO SAI, O JIU-JITSU FICA (o texto está gravado na imagem) */}
+        <section aria-label="Grappling sem kimono" className="bg-helmet py-14 min-[769px]:py-24">
+          <picture>
+            <source media="(max-width: 768px)" srcSet="/img/black-helmet-grappling-vertical.webp" type="image/webp" />
+            <source srcSet="/img/black-helmet-grappling-banner.webp" type="image/webp" />
+            <source media="(max-width: 768px)" srcSet="/img/black-helmet-grappling-vertical.jpg" />
+            <img
+              src="/img/black-helmet-grappling-banner.jpg"
+              alt="Professor Mauricio Melo e Professor Germano no tatame da Black Helmet. Grappling sem kimono: o kimono sai, o Jiu-Jitsu fica."
+              width={2560} height={1350} loading="lazy" decoding="async"
+              style={{ width: "100%", height: "auto", display: "block" }}
+            />
+          </picture>
         </section>
 
         {/* PROFESSOR */}
