@@ -7,22 +7,30 @@ import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Sponsors } from "@/components/Sponsors";
 import { PostCard } from "@/components/PostCard";
-import { POSTS_BY_DATE } from "@/content/posts";
+import { postsByDate } from "@/content/posts";
 import { Arrow, Check, PhotoSlot, RingStat, SealLabel, TitleTicker, WhatsIcon } from "@/components/ui";
 import {
-  ADCC_TITLES, ADDRESS, ADDRESS_LINE, HOURS, YEARS_BLACK_BELT, YEARS_JIU_JITSU, MAPS_URL, OBJECTIONS, PHONE_DISPLAY, STEPS, STRUCTURE, TITLES, TRIAL_LABEL, WA_DEFAULT, WHATSAPP_NUMBER,
+  ADCC_TITLES, ADDRESS, ADDRESS_LINE, YEARS_BLACK_BELT, YEARS_JIU_JITSU, MAPS_URL, WHATSAPP_NUMBER,
 } from "@/content/site";
+import { useContent } from "@/i18n/content";
+import { useLocale } from "@/i18n/locale";
+import { pagePath } from "@/i18n/pages";
+import { useUi } from "@/i18n/ui";
 import { track } from "@/lib/track";
 import { useReveal } from "@/lib/useReveal";
 
 export const Home = () => {
-  const [audience, setAudience] = useState("Adulto");
+  const { locale } = useLocale();
+  const { AUDIENCES, HOURS, OBJECTIONS, PHONE_DISPLAY, STEPS, STRUCTURE, TITLES, TRIAL_LABEL, WA_DEFAULT } = useContent();
+  const ui = useUi();
+  const t = ui.home;
+  const [audience, setAudience] = useState(AUDIENCES[0].formValue);
   useReveal();
 
   return (
     <>
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:bg-crest focus:px-4 focus:py-2 focus:text-helmet">
-        Pular para o conteúdo
+        {ui.skipToContent}
       </a>
       <Header />
       <main id="conteudo">
@@ -40,33 +48,32 @@ export const Home = () => {
           </div>
 
           <div className="wrap relative">
-            <SealLabel left className="rise text-steel">Blumenau · Garcia · desde 1998</SealLabel>
+            <SealLabel left className="rise text-steel">{t.heroLabel}</SealLabel>
             <h1 className="rise mt-6 max-w-[15ch] font-display text-[50px] font-semibold leading-[0.92] sm:text-[80px] lg:text-[92px] xl:text-[100px]" style={{ animationDelay: ".08s" }}>
-              Jiu-Jitsu em Blumenau. <span className="font-light text-ring/90">Todo mundo começou do</span> <span className="text-crest">zero.</span>
+              {t.heroTitle[0]} <span className="font-light text-ring/90">{t.heroTitle[1]}</span> <span className="text-crest">{t.heroTitle[2]}</span>
             </h1>
             <p className="rise lead mt-7 max-w-[40rem] text-ring/90" style={{ animationDelay: ".16s" }}>
-              Turmas para adultos, mulheres e crianças a partir de 5 anos, com o Mauricio Melo, faixa preta 6º grau de Carlos Gracie Jr.
-              Você não precisa estar em forma. <em className="font-medium text-steel">Só precisa aparecer.</em>
+              {t.heroLead} {t.heroLead2[0]} <em className="font-medium text-steel">{t.heroLead2[1]}</em>
             </p>
             <div className="rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: ".24s" }}>
               <a href="#agendar" onClick={() => track("cta_click", { location: "hero" })} className="btn-primary !min-h-[58px] !text-[18px]">
-                <span className="sm:hidden">Agendar aula experimental</span><span className="hidden sm:inline">Agendar minha {TRIAL_LABEL}</span> <Arrow className="h-5 w-5" />
+                <span className="sm:hidden">{t.heroCtaShort}</span><span className="hidden sm:inline">{t.bookMy(TRIAL_LABEL)}</span> <Arrow className="h-5 w-5" />
               </a>
               <a href={WA_DEFAULT} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { location: "hero" })} className="btn-ghost-dark !min-h-[58px]">
-                <WhatsIcon /> Falar no WhatsApp
+                <WhatsIcon /> {ui.whatsappTalk}
               </a>
             </div>
             <ul className="rise mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium text-steel" style={{ animationDelay: ".32s" }}>
-              {["Sem experiência", "Sem condicionamento", "Sem kimono na primeira aula"].map((t) => (
-                <li key={t} className="flex items-center gap-2"><span className="h-1.5 w-1.5 bg-crest" aria-hidden="true" />{t}</li>
+              {t.heroChecks.map((c) => (
+                <li key={c} className="flex items-center gap-2"><span className="h-1.5 w-1.5 bg-crest" aria-hidden="true" />{c}</li>
               ))}
             </ul>
 
             <div className="mt-14 grid grid-cols-2 gap-y-8 border-t border-graphite pt-10 sm:mt-20 sm:grid-cols-4">
-              <RingStat value="6º" label="Grau · faixa preta" />
-              <RingStat value={String(YEARS_JIU_JITSU)} label="Anos de tatame" />
-              <RingStat value={`${ADCC_TITLES}x`} label="Campeão em eventos ADCC" />
-              <RingStat value="1998" label="Desde · Blumenau" />
+              <RingStat value={t.stats.degree} label={t.stats.degreeLabel} />
+              <RingStat value={String(YEARS_JIU_JITSU)} label={t.stats.years} />
+              <RingStat value={`${ADCC_TITLES}x`} label={t.stats.adcc} />
+              <RingStat value="1998" label={t.stats.since} />
             </div>
           </div>
         </section>
@@ -77,13 +84,11 @@ export const Home = () => {
         <section id="para-quem" className="bg-bone py-20 text-helmet sm:py-28">
           <div className="wrap">
             <div className="reveal max-w-3xl">
-              <SealLabel left className="text-steel-deep">Para quem é</SealLabel>
+              <SealLabel left className="text-steel-deep">{t.whoLabel}</SealLabel>
               <h2 className="h-section mt-5">
-                Escolha <span className="grifo">por onde</span> você começa.
+                {t.whoTitle[0]} <span className="grifo">{t.whoTitle[1]}</span> {t.whoTitle[2]}
               </h2>
-              <p className="lead mt-5 text-steel-deep">
-                Cada perfil tem ritmo, cuidado e objetivo próprios. Toque no seu e veja como é a sua primeira aula.
-              </p>
+              <p className="lead mt-5 text-steel-deep">{t.whoLead}</p>
             </div>
             <div className="reveal mt-10">
               <AudienceTabs onPick={setAudience} />
@@ -92,14 +97,14 @@ export const Home = () => {
         </section>
 
         {/* EQUIPE: TODO TREINO TEM DOIS LADOS (o texto está gravado na imagem) */}
-        <section aria-label="Equipe Black Helmet" className="bg-helmet py-14 min-[769px]:py-24">
+        <section aria-label={t.teamAria} className="bg-helmet py-14 min-[769px]:py-24">
           <picture>
             <source media="(max-width: 768px)" srcSet="/img/black-helmet-equipe-vertical.webp" type="image/webp" />
             <source srcSet="/img/black-helmet-equipe-banner.webp" type="image/webp" />
             <source media="(max-width: 768px)" srcSet="/img/black-helmet-equipe-vertical.jpg" />
             <img
               src="/img/black-helmet-equipe-banner.jpg"
-              alt="Equipe da Black Helmet com as mãos unidas no tatame. Todo treino tem dois lados. Junto, você evolui."
+              alt={t.teamAlt}
               width={2880} height={1350} loading="lazy" decoding="async"
               style={{ width: "100%", height: "auto", display: "block" }}
             />
@@ -110,9 +115,9 @@ export const Home = () => {
         <section className="grain relative bg-helmet py-20 sm:py-28">
           <div className="wrap relative">
             <div className="reveal max-w-3xl">
-              <SealLabel left className="text-steel">Antes da primeira aula</SealLabel>
+              <SealLabel left className="text-steel">{t.objLabel}</SealLabel>
               <h2 className="h-section mt-5">
-                Parece motivo para não começar. <span className="text-crest">Não é.</span>
+                {t.objTitle[0]} <span className="text-crest">{t.objTitle[1]}</span>
               </h2>
             </div>
             <div className="mt-12 grid gap-px bg-graphite sm:grid-cols-2">
@@ -131,8 +136,8 @@ export const Home = () => {
         <section id="como-funciona" className="bg-bone py-20 text-helmet sm:py-28">
           <div className="wrap">
             <div className="reveal max-w-3xl">
-              <SealLabel left className="text-steel-deep">Como funciona</SealLabel>
-              <h2 className="h-section mt-5">Da mensagem ao tatame em <span className="grifo">4 passos.</span></h2>
+              <SealLabel left className="text-steel-deep">{t.howLabel}</SealLabel>
+              <h2 className="h-section mt-5">{t.howTitle[0]} <span className="grifo">{t.howTitle[1]}</span></h2>
             </div>
             <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
               {STEPS.map((s, i) => (
@@ -145,21 +150,21 @@ export const Home = () => {
             </ol>
             <div className="reveal mt-12">
               <a href="#agendar" onClick={() => track("cta_click", { location: "steps" })} className="btn-primary w-full sm:w-auto">
-                Dar o primeiro passo <Arrow />
+                {t.howCta} <Arrow />
               </a>
             </div>
           </div>
         </section>
 
         {/* GRAPPLING: O KIMONO SAI, O JIU-JITSU FICA (o texto está gravado na imagem) */}
-        <section aria-label="Grappling sem kimono" className="bg-helmet py-14 min-[769px]:py-24">
+        <section aria-label={t.grapplingAria} className="bg-helmet py-14 min-[769px]:py-24">
           <picture>
             <source media="(max-width: 768px)" srcSet="/img/black-helmet-grappling-vertical.webp" type="image/webp" />
             <source srcSet="/img/black-helmet-grappling-banner.webp" type="image/webp" />
             <source media="(max-width: 768px)" srcSet="/img/black-helmet-grappling-vertical.jpg" />
             <img
               src="/img/black-helmet-grappling-banner.jpg"
-              alt="Professor Mauricio Melo e Professor Germano no tatame da Black Helmet. Grappling sem kimono: o kimono sai, o Jiu-Jitsu fica."
+              alt={t.grapplingAlt}
               width={2560} height={1350} loading="lazy" decoding="async"
               style={{ width: "100%", height: "auto", display: "block" }}
             />
@@ -176,25 +181,17 @@ export const Home = () => {
               </div>
             </div>
             <div className="reveal">
-              <SealLabel left className="text-steel">6º grau · faixa preta</SealLabel>
+              <SealLabel left className="text-steel">{t.profLabel}</SealLabel>
               <h2 className="h-section mt-5">
-                Você aprende com quem <span className="text-crest">ainda compete.</span>
+                {t.profTitle[0]} <span className="text-crest">{t.profTitle[1]}</span>
               </h2>
-              <p className="lead mt-6 text-steel">
-                O Mauricio Melo é faixa preta de Carlos Gracie Jr., com {YEARS_JIU_JITSU} anos de Jiu-Jitsu e {YEARS_BLACK_BELT} de faixa preta.
-                Em dezembro de 2025 estava no tatame do ADCC Américas, em Buenos Aires. O mesmo preparo que ele leva para o campeonato,
-                ele traz para a sua aula: técnica limpa, correção de perto e respeito pelo seu ritmo.
-              </p>
+              <p className="lead mt-6 text-steel">{t.profLead(YEARS_JIU_JITSU, YEARS_BLACK_BELT)}</p>
               <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                {TITLES.map((t) => (
-                  <li key={t} className="flex gap-3 text-[15px] font-medium text-ring"><Check /> {t}</li>
+                {TITLES.map((title) => (
+                  <li key={title} className="flex gap-3 text-[15px] font-medium text-ring"><Check /> {title}</li>
                 ))}
               </ul>
-              <p className="mt-8 border-l-2 border-crest pl-4 text-[15px] leading-relaxed text-steel">
-                As turmas kids ficam com a <strong className="text-ring">Professora Maria Helena</strong>, graduada faixa preta na Black Helmet,
-                o <strong className="text-ring">Professor Mauricio</strong> e o <strong className="text-ring">Instrutor Andrews</strong>.
-                A equipe foi formada pelo próprio Mauricio.
-              </p>
+              <p className="mt-8 border-l-2 border-crest pl-4 text-[15px] leading-relaxed text-steel">{t.kidsNote}</p>
             </div>
           </div>
         </section>
@@ -205,7 +202,7 @@ export const Home = () => {
             <source media="(max-width: 768px)" srcSet="/img/black-helmet-tatame-vertical.webp" />
             <img
               src="/img/black-helmet-tatame-banner.webp"
-              alt="Mauricio Melo dobrando um kimono no tatame da Black Helmet. O tatame está pronto. Só falta você."
+              alt={t.matAlt}
               width={2560} height={1350} loading="lazy" decoding="async"
               style={{ width: "100%", height: "auto", display: "block" }}
             />
@@ -216,8 +213,8 @@ export const Home = () => {
         <section id="estrutura" className="bg-bone py-20 text-helmet sm:py-28">
           <div className="wrap">
             <div className="reveal max-w-3xl">
-              <SealLabel left className="text-steel-deep">Estrutura</SealLabel>
-              <h2 className="h-section mt-5">Feita para você <span className="grifo">voltar</span> amanhã.</h2>
+              <SealLabel left className="text-steel-deep">{t.structLabel}</SealLabel>
+              <h2 className="h-section mt-5">{t.structTitle[0]} <span className="grifo">{t.structTitle[1]}</span> {t.structTitle[2]}</h2>
             </div>
             {/* 5 cards: 2 em cima e 3 embaixo no desktop; no tablet o último ocupa a linha inteira. */}
             <div className="mt-12 grid gap-px bg-linelight sm:grid-cols-2 lg:grid-cols-6">
@@ -245,18 +242,15 @@ export const Home = () => {
           <div className="grid lg:grid-cols-2">
             <PhotoSlot id="atleta" ratio="aspect-[16/11] lg:aspect-auto lg:min-h-[560px]" />
             <div className="wrap reveal flex flex-col justify-center py-16 lg:max-w-none lg:px-16">
-              <SealLabel left className="text-steel">Do tatame ao pódio</SealLabel>
+              <SealLabel left className="text-steel">{t.athleteLabel}</SealLabel>
               <h2 className="mt-6">
-                <span className="block font-display text-[22px] font-light uppercase tracking-[0.04em] text-ring/80 sm:text-[28px]">Guerra é preparo.</span>
-                <span className="block font-display text-[64px] font-bold uppercase leading-[0.88] text-crest sm:text-[96px]">Legado.</span>
+                <span className="block font-display text-[22px] font-light uppercase tracking-[0.04em] text-ring/80 sm:text-[28px]">{t.athleteKicker}</span>
+                <span className="block font-display text-[64px] font-bold uppercase leading-[0.88] text-crest sm:text-[96px]">{t.athleteBig}</span>
               </h2>
-              <p className="lead mt-6 max-w-lg text-steel">
-                Ouro no Europeu IBJJF, bronze no Mundial IBJJF, os dois de kimono, e {ADCC_TITLES} títulos em eventos ADCC. A disciplina que leva o Mauricio ao pódio é a mesma que
-                você encontra na aula das 17h15 de uma terça qualquer.
-              </p>
+              <p className="lead mt-6 max-w-lg text-steel">{t.athleteLead(ADCC_TITLES)}</p>
               <div className="mt-8">
                 <a href="#agendar" onClick={() => track("cta_click", { location: "athlete" })} className="btn-ghost-dark w-full sm:w-auto">
-                  Treinar com o Mauricio <Arrow />
+                  {t.athleteCta} <Arrow />
                 </a>
               </div>
             </div>
@@ -267,11 +261,11 @@ export const Home = () => {
         <section id="duvidas" className="bg-bone py-20 text-helmet sm:py-28">
           <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div className="reveal">
-              <SealLabel left className="text-steel-deep">Dúvidas</SealLabel>
-              <h2 className="h-section mt-5">Perguntas de quem <span className="grifo">está começando.</span></h2>
-              <p className="lead mt-5 text-steel-deep">Não achou a sua? A equipe responde no WhatsApp.</p>
+              <SealLabel left className="text-steel-deep">{t.faqLabel}</SealLabel>
+              <h2 className="h-section mt-5">{t.faqTitle[0]} <span className="grifo">{t.faqTitle[1]}</span></h2>
+              <p className="lead mt-5 text-steel-deep">{t.faqLead}</p>
               <a href={WA_DEFAULT} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { location: "faq" })} className="btn-ghost-light mt-7">
-                <WhatsIcon /> Perguntar no WhatsApp
+                <WhatsIcon /> {t.faqCta}
               </a>
             </div>
             <div className="reveal"><Faq /></div>
@@ -284,14 +278,14 @@ export const Home = () => {
             <source media="(max-width: 768px)" srcSet="/img/black-helmet-faixa-vertical.webp" />
             <img
               src="/img/black-helmet-faixa-banner.webp"
-              alt="Mãos segurando a ponta de uma faixa preta com os graus, com a turma se alongando no tatame ao fundo. Toda faixa preta já foi branca."
+              alt={t.beltAlt}
               width={2880} height={1350} loading="lazy" decoding="async"
               style={{ width: "100%", height: "auto", display: "block" }}
             />
           </picture>
           <div className="wrap mt-8 flex justify-center min-[769px]:mt-12">
             <a href="#agendar" onClick={() => track("cta_click", { location: "faixa" })} className="btn-primary text-center">
-              Agendar minha {TRIAL_LABEL} <Arrow />
+              {t.bookMy(TRIAL_LABEL)} <Arrow />
             </a>
           </div>
         </section>
@@ -300,37 +294,36 @@ export const Home = () => {
         <section id="agendar" className="grain relative bg-helmet py-20 sm:py-28">
           <div className="wrap relative grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div className="reveal">
-              <SealLabel left className="text-steel">Aula experimental</SealLabel>
+              <SealLabel left className="text-steel">{t.bookLabel}</SealLabel>
               <h2 className="h-section mt-5">
-                Sua primeira aula <span className="text-crest">começa aqui.</span>
+                {t.bookTitle[0]} <span className="text-crest">{t.bookTitle[1]}</span>
               </h2>
-              <p className="lead mt-5 max-w-lg text-steel">
-                Preencha em 20 segundos. A mensagem abre pronta no WhatsApp e a equipe responde com os horários da sua turma.
-              </p>
+              <p className="lead mt-5 max-w-lg text-steel">{t.bookLead}</p>
               <div className="mt-8"><LeadForm audience={audience} onAudience={setAudience} /></div>
             </div>
 
             <div id="onde" className="reveal flex flex-col gap-8 lg:pt-[132px]">
               <div className="border border-graphite p-6 sm:p-8">
-                <h3 className="font-display text-[28px] font-semibold">Onde fica</h3>
+                <h3 className="font-display text-[28px] font-semibold">{t.whereTitle}</h3>
                 <address className="lead mt-3 not-italic text-steel">
                   {ADDRESS.street}<br />{ADDRESS.district}, {ADDRESS.city} - {ADDRESS.region}, {ADDRESS.postalCode}
+                  {t.country && <><br />{t.country}</>}
                 </address>
-                <a href={MAPS_URL} target="_blank" rel="noopener" onClick={() => track("maps_click")} className="btn-ghost-dark mt-6 w-full sm:w-auto" aria-label={`Como chegar: ${ADDRESS_LINE}`}>
-                  Como chegar <Arrow />
+                <a href={MAPS_URL} target="_blank" rel="noopener" onClick={() => track("maps_click")} className="btn-ghost-dark mt-6 w-full sm:w-auto" aria-label={t.directionsAria(ADDRESS_LINE)}>
+                  {t.directions} <Arrow />
                 </a>
               </div>
               <div className="border border-graphite p-6 sm:p-8">
-                <h3 className="font-display text-[28px] font-semibold">Horário de funcionamento</h3>
+                <h3 className="font-display text-[28px] font-semibold">{t.hoursTitle}</h3>
                 <dl className="mt-4 divide-y divide-graphite">
                   {HOURS.map((h) => (
                     <div key={h.label} className="flex items-baseline justify-between gap-4 py-3">
                       <dt className="text-[16px] text-steel">{h.label}</dt>
-                      <dd className="font-display text-[22px] font-medium text-ring">{h.time}</dd>
+                      <dd className="whitespace-nowrap font-display text-[19px] font-medium text-ring sm:text-[22px]">{h.time}</dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-3 text-[14px] text-steel-mid">A grade de cada turma vai pelo WhatsApp quando você agenda.</p>
+                <p className="mt-3 text-[14px] text-steel-mid">{t.hoursNote}</p>
               </div>
               <a href={`tel:+${WHATSAPP_NUMBER}`} onClick={() => track("phone_click")} className="font-display text-[28px] font-medium text-ring transition hover:text-crest">
                 {PHONE_DISPLAY}
@@ -344,13 +337,13 @@ export const Home = () => {
           <div className="wrap">
             <div className="reveal flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
-                <SealLabel left className="text-steel-deep">Do blog</SealLabel>
-                <h2 id="blog-titulo" className="h-section mt-5">Direto do <span className="grifo">tatame.</span></h2>
+                <SealLabel left className="text-steel-deep">{t.blogLabel}</SealLabel>
+                <h2 id="blog-titulo" className="h-section mt-5">{t.blogTitle[0]} <span className="grifo">{t.blogTitle[1]}</span></h2>
               </div>
-              <a href="/blog/" className="btn-ghost-light">Ver todos os posts <Arrow /></a>
+              <a href={pagePath("blog", locale)} className="btn-ghost-light">{t.blogAll} <Arrow /></a>
             </div>
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {POSTS_BY_DATE.slice(0, 3).map((p, i) => (
+              {postsByDate(locale).slice(0, 3).map((p, i) => (
                 <div key={p.slug} className="reveal" style={{ transitionDelay: `${i * 80}ms` }}><PostCard post={p} /></div>
               ))}
             </div>

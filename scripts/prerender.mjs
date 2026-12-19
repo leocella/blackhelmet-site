@@ -8,14 +8,17 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const ssrDir = join(root, "dist-ssr");
 
-const { render, getRoutes, renderHead, buildLlms, NOT_FOUND_ROUTE, SITE_URL } = await import(
+const { render, getRoutes, renderHead, hreflangs, buildLlms, NOT_FOUND_ROUTE, SITE_URL, HTML_LANG } = await import(
   pathToFileURL(join(ssrDir, "entry-server.js")).href
 );
 
 const template = await readFile(join(dist, "index.html"), "utf8");
 const SEO_BLOCK = /<!--seo:start[\s\S]*?<!--seo:end-->/;
 const ROOT_EMPTY = '<div id="root"></div>';
-if (!SEO_BLOCK.test(template) || !template.includes(ROOT_EMPTY)) throw new Error("index.html sem marcadores de SEO ou sem #root vazio");
+const HTML_TAG = '<html lang="pt-BR">';
+if (!SEO_BLOCK.test(template) || !template.includes(ROOT_EMPTY) || !template.includes(HTML_TAG)) {
+  throw new Error('index.html sem marcadores de SEO, sem #root vazio ou sem <html lang="pt-BR">');
+}
 
 // Google Search Console: só é preciso se a propriedade for "Prefixo do URL" com verificação por meta tag.
 // Na Vercel, crie GOOGLE_SITE_VERIFICATION com o código que o Search Console mostrar (só o valor de content="...").
@@ -24,6 +27,7 @@ const verification = gsc ? `\n  <meta name="google-site-verification" content="$
 
 const page = (route, html, attrs = "") =>
   template
+    .replace(HTML_TAG, `<html lang="${HTML_LANG[route.lang]}">`)
     .replace(SEO_BLOCK, renderHead(route) + verification)
     .replace(ROOT_EMPTY, `<div id="root"${attrs}>${html}</div>`);
 
@@ -39,9 +43,17 @@ const indexable = routes.filter((r) => !r.noindex && r.sitemap);
 await writeFile(
   join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${indexable
-  .map((r) => `  <url>\n    <loc>${SITE_URL}${r.path}</loc>\n    <lastmod>${r.sitemap.lastmod}</lastmod>\n    <changefreq>${r.sitemap.changefreq}</changefreq>\n    <priority>${r.sitemap.priority.toFixed(1)}</priority>\n  </url>`)
+  .map((r) => [
+    "  <url>",
+    `    <loc>${SITE_URL}${r.path}</loc>`,
+    ...hreflangs(r).map((h) => `    <xhtml:link rel="alternate" hreflang="${h.lang}" href="${h.href}" />`),
+    `    <lastmod>${r.sitemap.lastmod}</lastmod>`,
+    `    <changefreq>${r.sitemap.changefreq}</changefreq>`,
+    `    <priority>${r.sitemap.priority.toFixed(1)}</priority>`,
+    "  </url>",
+  ].join("\n"))
   .join("\n")}
 </urlset>
 `,

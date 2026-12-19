@@ -1,11 +1,14 @@
 import { useRef, useState, type KeyboardEvent } from "react";
-import { AUDIENCES } from "@/content/site";
+import { useContent } from "@/i18n/content";
+import { useUi } from "@/i18n/ui";
 import { track } from "@/lib/track";
 import { Arrow, Check, PhotoSlot } from "./ui";
 
 type Props = { onPick: (formValue: string) => void };
 
 export const AudienceTabs = ({ onPick }: Props) => {
+  const { AUDIENCES } = useContent();
+  const t = useUi();
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -24,7 +27,7 @@ export const AudienceTabs = ({ onPick }: Props) => {
 
   return (
     <div>
-      <div role="tablist" aria-label="Escolha seu perfil" onKeyDown={onKey} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+      <div role="tablist" aria-label={t.audienceTabsAria} onKeyDown={onKey} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0">
         {AUDIENCES.map((x, i) => (
           <button
             key={x.id}

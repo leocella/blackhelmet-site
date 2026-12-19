@@ -1,7 +1,11 @@
 import type { ReactNode } from "react";
-import { ADDRESS, HOURS, MAPS_ROUTE_URL, TRIAL_LABEL, WA_INSTAGRAM } from "@/content/site";
+import { ADDRESS, MAPS_ROUTE_URL } from "@/content/site";
+import { useContent } from "@/i18n/content";
+import { useLocale } from "@/i18n/locale";
+import { pagePath } from "@/i18n/pages";
+import { useUi } from "@/i18n/ui";
 import { track } from "@/lib/track";
-import { Arrow, SealLabel, Selo, WhatsIcon } from "@/components/ui";
+import { Arrow, LangSwitch, SealLabel, Selo, WhatsIcon } from "@/components/ui";
 
 // Página da bio do Instagram (/links). Três caminhos: WhatsApp, site e rota até a academia.
 
@@ -21,13 +25,16 @@ const GlobeIcon = () => (
 
 type Item = { id: string; href: string; label: string; sub: string; icon: ReactNode; primary?: boolean; external?: boolean };
 
-const ITEMS: Item[] = [
-  { id: "whatsapp", href: WA_INSTAGRAM, label: `Agendar ${TRIAL_LABEL}`, sub: "Direto no WhatsApp da equipe", icon: <WhatsIcon />, primary: true, external: true },
-  { id: "site", href: "/", label: "Conhecer a academia", sub: "Turmas, professores e horários", icon: <GlobeIcon /> },
-  { id: "rota", href: MAPS_ROUTE_URL, label: "Como chegar", sub: "Rota pelo Google Maps", icon: <PinIcon />, external: true },
-];
-
-export const Links = () => (
+export const Links = () => {
+  const { locale } = useLocale();
+  const { HOURS, TRIAL_LABEL, WA_INSTAGRAM } = useContent();
+  const t = useUi().links;
+  const ITEMS: Item[] = [
+    { id: "whatsapp", href: WA_INSTAGRAM, label: t.book(TRIAL_LABEL), sub: t.bookSub, icon: <WhatsIcon />, primary: true, external: true },
+    { id: "site", href: pagePath("home", locale), label: t.site, sub: t.siteSub, icon: <GlobeIcon /> },
+    { id: "rota", href: MAPS_ROUTE_URL, label: t.route, sub: t.routeSub, icon: <PinIcon />, external: true },
+  ];
+  return (
   <main className="grain relative min-h-screen overflow-hidden bg-helmet pb-32 pt-12 sm:pt-16">
     {/* Anéis do selo ao fundo, como no topo da home. */}
     <svg aria-hidden="true" viewBox="0 0 600 600" className="pointer-events-none absolute left-1/2 top-[-120px] w-[640px] max-w-none -translate-x-1/2 opacity-60">
@@ -36,12 +43,13 @@ export const Links = () => (
     </svg>
 
     <div className="relative mx-auto w-full max-w-[440px] px-5">
+      <div className="mb-6 flex justify-end"><LangSwitch /></div>
       <header className="rise text-center">
         <Selo size={112} eager alt="" className="mx-auto" />
         <h1 className="mt-6 font-display text-[34px] font-semibold uppercase leading-none tracking-[0.04em]">Black Helmet Team</h1>
-        <SealLabel className="mt-4 justify-center text-steel">Blumenau · desde 1998</SealLabel>
+        <SealLabel className="mt-4 justify-center text-steel">{t.label}</SealLabel>
         <p className="mt-5 font-display text-[22px] font-light leading-tight text-ring/90">
-          Jiu-Jitsu em Blumenau. Todo mundo começou do <span className="font-semibold text-crest">zero.</span>
+          {t.tagline[0]} <span className="font-semibold text-crest">{t.tagline[1]}</span>
         </p>
       </header>
 
@@ -71,7 +79,7 @@ export const Links = () => (
         ))}
       </ul>
 
-      <section aria-label="Endereço e horários" className="rise mt-10 border border-graphite bg-helmet-2/60 p-5" style={{ animationDelay: ".4s" }}>
+      <section aria-label={t.addressAria} className="rise mt-10 border border-graphite bg-helmet-2/60 p-5" style={{ animationDelay: ".4s" }}>
         <address className="text-[14px] not-italic leading-relaxed text-steel">
           <span className="font-semibold text-ring">{ADDRESS.street}</span>
           <br />
@@ -90,4 +98,5 @@ export const Links = () => (
       <p className="mt-8 text-center text-[12px] uppercase tracking-[0.3em] text-steel-mid">Oss</p>
     </div>
   </main>
-);
+  );
+};

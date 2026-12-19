@@ -8,6 +8,8 @@
 // foi de kimono; 5 títulos em eventos ADCC (ADCC_TITLES em site.ts).
 //
 import { ADCC_TITLES, YEARS_BLACK_BELT, YEARS_JIU_JITSU } from "@/content/site";
+import { POSTS_EN } from "@/content/posts.en";
+import { withLocale, type Locale } from "@/i18n/locale";
 
 // Formato do texto: **negrito** e [link](url). Links externos abrem em nova aba.
 
@@ -331,15 +333,35 @@ export const POSTS: Post[] = [
   },
 ];
 
-export const postPath = (p: Post) => `/${p.slug}/`;
-export const findPost = (path: string) => POSTS.find((p) => postPath(p) === path);
+/** Post no idioma pedido: textos de posts.en.ts no inglês, path com /en/ e o caminho da outra versão (para o seletor PT/EN). */
+export type LocalizedPost = Post & { locale: Locale; path: string; alternatePath: string };
+
+const translation = (p: Post) => {
+  const t = POSTS_EN[p.slug];
+  if (!t) throw new Error(`Post sem tradução em posts.en.ts: ${p.slug}`);
+  return t;
+};
+
+export const postPath = (p: Post, locale: Locale = "pt") =>
+  locale === "pt" ? `/${p.slug}/` : withLocale("en", `/${translation(p).slug}/`);
+
+export const localizePost = (p: Post, locale: Locale): LocalizedPost => {
+  const base = { locale, path: postPath(p, locale), alternatePath: postPath(p, locale === "pt" ? "en" : "pt") };
+  if (locale === "pt") return { ...p, ...base };
+  const t = translation(p);
+  return { ...p, ...base, seoTitle: t.seoTitle, title: t.title, description: t.description, cover: { ...p.cover, alt: t.coverAlt }, body: t.body };
+};
+
 /** Mais recentes primeiro. */
 export const POSTS_BY_DATE = [...POSTS].sort((a, b) => b.published.localeCompare(a.published));
+export const postsByDate = (locale: Locale) => POSTS_BY_DATE.map((p) => localizePost(p, locale));
 
-export const formatDate = (iso: string) => {
-  const [y, m, d] = iso.split("-").map(Number);
-  const months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-  return `${d} de ${months[m - 1]} de ${y}`;
+export const findPost = (path: string): LocalizedPost | undefined => {
+  for (const locale of ["pt", "en"] as const) {
+    const p = POSTS.find((x) => postPath(x, locale) === path);
+    if (p) return localizePost(p, locale);
+  }
+  return undefined;
 };
 
 export const readingMinutes = (p: Post) => {
