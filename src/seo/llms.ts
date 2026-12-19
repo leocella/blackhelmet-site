@@ -1,7 +1,8 @@
 import {
   ADDRESS_LINE, AUDIENCES, FAQ, HOURS, INSTAGRAM_URL, KIDS_TEAM, MAPS_URL, PHONE_DISPLAY, SITE_URL, STRUCTURE, TITLES, WHATSAPP_NUMBER, YOUTUBE_URL,
 } from "@/content/site";
-import { POSTS_BY_DATE, postPath } from "@/content/posts";
+import { POSTS_BY_DATE, postPath, postsByDate } from "@/content/posts";
+import { pagePath } from "@/i18n/pages";
 
 /** llms.txt: resumo factual para buscadores de IA (ChatGPT, Claude, Perplexity, Gemini). Gerado dos mesmos dados da página. */
 export const buildLlms = () => `# Black Helmet Team
@@ -50,4 +51,14 @@ ${FAQ.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 ## Blog
 
 ${POSTS_BY_DATE.map((p) => `- [${p.title}](${SITE_URL}${postPath(p)}) (${p.category}, ${p.published}): ${p.description}`).join("\n")}
+
+## English version
+
+The whole site is also available in English. Same academy, same facts; classes and team are in Blumenau, Brazil.
+
+- [Home (English)](${SITE_URL}${pagePath("home", "en")})
+- [Book a trial class](${SITE_URL}${pagePath("home", "en")}#agendar)
+- [Blog (English)](${SITE_URL}${pagePath("blog", "en")})
+- [Privacy policy (English)](${SITE_URL}${pagePath("privacy", "en")})
+${postsByDate("en").map((p) => `- [${p.title}](${SITE_URL}${p.path})`).join("\n")}
 `;

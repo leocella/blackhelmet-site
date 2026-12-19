@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { track } from "@/lib/track";
+import { useUi } from "@/i18n/ui";
 
 /**
  * Vídeo do YouTube "leve": mostra só a miniatura e carrega o player (youtube-nocookie) no clique.
@@ -7,6 +8,7 @@ import { track } from "@/lib/track";
  */
 export const YouTube = ({ id, title }: { id: string; title: string }) => {
   const [play, setPlay] = useState(false);
+  const t = useUi().video;
   return (
     <figure className="relative my-10 aspect-video overflow-hidden bg-helmet">
       {play ? (
@@ -22,7 +24,7 @@ export const YouTube = ({ id, title }: { id: string; title: string }) => {
           type="button"
           onClick={() => { setPlay(true); track("video_play", { video: id }); }}
           className="group absolute inset-0 h-full w-full"
-          aria-label={`Assistir ao vídeo: ${title}`}
+          aria-label={t.watch(title)}
         >
           <img
             src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}

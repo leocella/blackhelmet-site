@@ -1,29 +1,30 @@
 import { useEffect, useState } from "react";
-import { WhatsIcon } from "./ui";
-import { WA_DEFAULT } from "@/content/site";
+import { LangSwitch, WhatsIcon } from "./ui";
+import { useContent } from "@/i18n/content";
+import { useLocale } from "@/i18n/locale";
+import { pagePath } from "@/i18n/pages";
+import { useUi } from "@/i18n/ui";
 import { track } from "@/lib/track";
 
-const NAV = [
-  { href: "#para-quem", label: "Para quem" },
-  { href: "#como-funciona", label: "Como funciona" },
-  { href: "#professor", label: "Professor" },
-  { href: "#estrutura", label: "Estrutura" },
-  { href: "#duvidas", label: "Dúvidas" },
-  { href: "#onde", label: "Onde fica" },
-  { href: "/blog/", label: "Blog" },
-];
+/** Âncoras das seções da home (os ids são os mesmos nos dois idiomas); o último item é o blog. */
+const NAV_TARGETS = ["#para-quem", "#como-funciona", "#professor", "#estrutura", "#duvidas", "#onde", "blog"] as const;
 
-/** onHome=false: links de seção apontam para "/#secao" (páginas do blog e outras rotas). */
+/** onHome=false: links de seção apontam para a home no idioma da página ("/#secao" ou "/en/#secao"). */
 export const Header = ({ onHome = true, current: fixedCurrent }: { onHome?: boolean; current?: string }) => {
+  const { locale } = useLocale();
+  const t = useUi();
+  const { WA_DEFAULT } = useContent();
+  const NAV = NAV_TARGETS.map((target, i) => ({ href: target === "blog" ? pagePath("blog", locale) : target, label: t.header.nav[i] }));
+  const home = pagePath("home", locale);
   const [solid, setSolid] = useState(false);
   const [spy, setSpy] = useState<string | null>(null);
   const current = fixedCurrent ?? spy;
-  const link = (href: string) => (href.startsWith("#") && !onHome ? `/${href}` : href);
+  const link = (href: string) => (href.startsWith("#") && !onHome ? `${home}${href}` : href);
 
   // Marca no menu a seção que está no meio da tela.
   useEffect(() => {
     if (!onHome || !("IntersectionObserver" in window)) return;
-    const els = NAV.filter((n) => n.href.startsWith("#")).map((n) => document.querySelector<HTMLElement>(n.href)).filter((el): el is HTMLElement => !!el);
+    const els = NAV_TARGETS.filter((h) => h.startsWith("#")).map((h) => document.querySelector<HTMLElement>(h)).filter((el): el is HTMLElement => !!el);
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) setSpy(`#${e.target.id}`); }),
       { rootMargin: "-45% 0px -50% 0px" },
@@ -46,11 +47,11 @@ export const Header = ({ onHome = true, current: fixedCurrent }: { onHome?: bool
       }`}
     >
       <div className="wrap flex h-[64px] items-center justify-between gap-4 sm:h-[72px]">
-        <a href={onHome ? "#topo" : "/"} className="flex shrink-0 items-center gap-3" aria-label="Black Helmet Team, voltar ao início">
+        <a href={onHome ? "#topo" : home} className="flex shrink-0 items-center gap-3" aria-label={t.header.homeAria}>
           <img src="/img/capacete-48.webp" srcSet="/img/capacete-48.webp 1x, /img/capacete-96.webp 2x" width={40} height={48} alt="" decoding="async" className="h-11 w-auto sm:h-12" />
           <span className="hidden whitespace-nowrap font-body text-[13px] font-bold uppercase tracking-[0.14em] sm:block lg:hidden xl:block">Black Helmet</span>
         </a>
-        <nav aria-label="Menu principal" className="hidden lg:block">
+        <nav aria-label={t.header.navAria} className="hidden lg:block">
           <ul className="flex items-center gap-6 text-[13px] xl:gap-7 font-medium text-steel">
             {NAV.map((n) => (
               <li key={n.href}>
@@ -65,19 +66,21 @@ export const Header = ({ onHome = true, current: fixedCurrent }: { onHome?: bool
             ))}
           </ul>
         </nav>
+        {/* Em telas abaixo de 400px o ícone do WhatsApp sai do header (fica no hero e na barra fixa) para caber o seletor de idioma. */}
         <div className="flex items-center gap-2">
+          <LangSwitch />
           <a
             href={WA_DEFAULT}
             target="_blank"
             rel="noopener"
             onClick={() => track("whatsapp_click", { location: "header" })}
-            className="grid h-11 w-11 place-items-center rounded-full border border-ring/30 text-ring transition hover:border-crest hover:text-crest"
-            aria-label="Falar com a Black Helmet no WhatsApp"
+            className="hidden h-11 w-11 place-items-center rounded-full border border-ring/30 text-ring transition hover:border-crest hover:text-crest min-[400px]:grid"
+            aria-label={t.header.whatsappAria}
           >
             <WhatsIcon />
           </a>
-          <a href={link("#agendar")} onClick={() => track("cta_click", { location: "header" })} className="btn-primary !min-h-[44px] !px-5 !text-[15px]">
-            Agendar aula
+          <a href={link("#agendar")} onClick={() => track("cta_click", { location: "header" })} className="btn-primary !min-h-[44px] whitespace-nowrap !px-5 !text-[15px]">
+            {t.header.book}
           </a>
         </div>
       </div>

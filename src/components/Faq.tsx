@@ -1,7 +1,9 @@
-import { FAQ } from "@/content/site";
+import { useContent } from "@/i18n/content";
 import { track } from "@/lib/track";
 
-export const Faq = () => (
+export const Faq = () => {
+  const { FAQ } = useContent();
+  return (
   <div className="divide-y divide-linelight border-y border-linelight">
     {FAQ.map((f, i) => (
       <details
@@ -20,4 +22,5 @@ export const Faq = () => (
       </details>
     ))}
   </div>
-);
+  );
+};

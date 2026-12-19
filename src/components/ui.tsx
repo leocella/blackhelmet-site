@@ -1,5 +1,9 @@
-import type { ReactNode } from "react";
-import { PHOTOS, SITE_NAME, TITLES } from "@/content/site";
+import type { MouseEvent, ReactNode } from "react";
+import { PHOTOS, SITE_NAME } from "@/content/site";
+import { useContent } from "@/i18n/content";
+import { HTML_LANG, LOCALES, useLocale } from "@/i18n/locale";
+import { useUi } from "@/i18n/ui";
+import { track } from "@/lib/track";
 
 export const SealLabel = ({ children, className = "", left = false }: { children: ReactNode; className?: string; left?: boolean }) => (
   <p className={`seal-label ${left ? "left" : ""} ${className}`}>{children}</p>
@@ -42,7 +46,9 @@ export const Selo = ({ size = 48, className = "", eager = false, alt = SITE_NAME
 
 /** Foto da página ou, enquanto ela não chega, uma composição da marca (capacete + anel) no mesmo espaço. */
 export const PhotoSlot = ({ id, className = "", ratio = "aspect-[4/5]" }: { id: keyof typeof PHOTOS; className?: string; ratio?: string }) => {
-  const p = PHOTOS[id];
+  const { PHOTOS: photos } = useContent();
+  const labels = useUi().photoFallback;
+  const p = photos[id];
   if (p.src) {
     return (
       <div className={`relative overflow-hidden bg-helmet-2 ${ratio} ${className}`}>
@@ -54,9 +60,9 @@ export const PhotoSlot = ({ id, className = "", ratio = "aspect-[4/5]" }: { id: 
   const fallback: Record<string, { big: string; label: string; helmet?: boolean }> = {
     hero: { big: "", label: "", helmet: true },
     professor: { big: "", label: "", helmet: true },
-    kids: { big: "5+", label: "Kids · a partir de 5 anos" },
-    turma: { big: "Oss", label: "Turma · Black Helmet" },
-    atleta: { big: "ADCC", label: "Buenos Aires · dez/2025" },
+    kids: { big: "5+", label: labels.kids },
+    turma: { big: "Oss", label: labels.turma },
+    atleta: { big: "ADCC", label: labels.atleta },
   };
   const f = fallback[id];
   // Professor sem foto: o capacete no centro de anéis concêntricos, com uma legenda curta embaixo.
@@ -73,7 +79,7 @@ export const PhotoSlot = ({ id, className = "", ratio = "aspect-[4/5]" }: { id: 
         <div className="absolute inset-x-0 bottom-[13%] flex items-center justify-center gap-4 px-6">
           <span className="h-px w-8 bg-steel/40" aria-hidden="true" />
           <span className="text-center text-[11px] font-medium uppercase tracking-[0.3em] text-steel sm:text-[12px]">
-            Professor desde 1998
+            {labels.professor}
           </span>
           <span className="h-px w-8 bg-steel/40" aria-hidden="true" />
         </div>
@@ -121,6 +127,7 @@ export const Arrow = ({ className = "h-4 w-4" }: { className?: string }) => (
 
 /** Faixa com os títulos do Mauricio correndo (decorativa: os mesmos títulos estão em lista na seção do professor). */
 export const TitleTicker = () => {
+  const { TITLES } = useContent();
   const row = (
     <ul className="flex shrink-0 items-center">
       {TITLES.map((t) => (
@@ -137,6 +144,41 @@ export const TitleTicker = () => {
         {row}
         {row}
       </div>
+    </div>
+  );
+};
+
+/**
+ * Seletor de idioma PT/EN: o idioma atual fica marcado e o outro é um link para a mesma página no outro idioma.
+ * Na home, leva junto a âncora da seção (os ids são os mesmos nas duas versões).
+ */
+export const LangSwitch = ({ className = "" }: { className?: string }) => {
+  const { locale, alternate } = useLocale();
+  const t = useUi();
+  const to = locale === "pt" ? "en" : "pt";
+  const go = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (window.location.hash) e.currentTarget.href = `${alternate}${window.location.hash}`;
+    track("language_switch", { from: locale, to });
+  };
+  return (
+    <div role="group" aria-label={t.lang.label} className={`flex h-11 shrink-0 items-center rounded-full border border-ring/30 p-1 text-[12px] font-bold uppercase tracking-[0.08em] ${className}`}>
+      {LOCALES.map((l) =>
+        l === locale ? (
+          <span key={l} aria-current="true" className="grid h-full min-w-[34px] place-items-center rounded-full bg-ring px-2 text-helmet">{l}</span>
+        ) : (
+          <a
+            key={l}
+            href={alternate}
+            hrefLang={HTML_LANG[l]}
+            lang={HTML_LANG[l]}
+            onClick={go}
+            aria-label={t.lang.switchTo}
+            className="grid h-full min-w-[34px] place-items-center rounded-full px-2 text-steel transition-colors hover:text-crest"
+          >
+            {l}
+          </a>
+        ),
+      )}
     </div>
   );
 };

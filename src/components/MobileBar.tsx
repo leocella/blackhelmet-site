@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { WhatsIcon } from "./ui";
-import { WA_DEFAULT } from "@/content/site";
+import { useContent } from "@/i18n/content";
+import { useUi } from "@/i18n/ui";
 import { track } from "@/lib/track";
 
 /** Barra fixa no polegar (só celular): aparece depois do hero e some quando o formulário está na tela. */
 export const MobileBar = () => {
+  const { WA_DEFAULT } = useContent();
+  const t = useUi();
   const [show, setShow] = useState(false);
   useEffect(() => {
     const hero = document.getElementById("topo");
@@ -40,7 +43,7 @@ export const MobileBar = () => {
           tabIndex={show ? 0 : -1}
           onClick={() => track("whatsapp_click", { location: "mobile_bar" })}
           className="btn-ghost-dark !min-h-[50px] !px-4"
-          aria-label="Falar no WhatsApp"
+          aria-label={t.whatsappTalk}
         >
           <WhatsIcon />
         </a>
@@ -50,7 +53,7 @@ export const MobileBar = () => {
           onClick={() => track("cta_click", { location: "mobile_bar" })}
           className="btn-primary !min-h-[50px] flex-1"
         >
-          Agendar aula experimental
+          {t.mobileBar.cta}
         </a>
       </div>
     </div>
